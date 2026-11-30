@@ -42,6 +42,17 @@ export const PaymentCheckout: React.FC<PaymentCheckoutProps> = ({
 
   const numericAmount = parseFloat(amountStr) || 0;
 
+  // When payee is scanned or changed, sync amount and reason
+  useEffect(() => {
+    if (currentPayee.amount !== undefined && currentPayee.amount > 0) {
+      setAmountStr(currentPayee.amount.toString());
+    }
+    if (currentPayee.category_id) {
+      const match = PAYMENT_REASONS.find(r => r.category_id === currentPayee.category_id);
+      if (match) setSelectedReason(match);
+    }
+  }, [currentPayee]);
+
   // Calculate live budget impact (local, no server needed)
   useEffect(() => {
     if (numericAmount <= 0) {
