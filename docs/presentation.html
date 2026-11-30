@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayCampus — Executive FinTech Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #06090F;
+      color: #F8FAFC;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(16, 25, 44, 0.75) 0%, rgba(10, 16, 29, 0.85) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.45);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    .slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.35s ease-in-out;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+    .mesh-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-[#06090F] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300 p-3 sm:p-6 mesh-glow">
+
+  <!-- Top Presentation Bar -->
+  <header class="flex items-center justify-between pb-4 border-b border-white/[0.08] max-w-5xl w-full mx-auto">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-emerald-300 flex items-center justify-center text-slate-950 font-black text-xs shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+        PC
+      </div>
+      <div>
+        <h1 class="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+          PayCampus <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Executive Pitch</span>
+        </h1>
+        <p class="text-[11px] text-slate-400">Student UPI FinTech & Automated Budget Ecosystem</p>
+      </div>
+    </div>
+
+    <!-- Slide Navigation Counter & Actions -->
+    <div class="flex items-center space-x-2">
+      <span class="text-xs font-mono font-bold text-slate-400 tabular-nums px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08]">
+        Slide <span id="slideCurrent" class="text-emerald-400">1</span> / <span id="slideTotal">5</span>
+      </span>
+      <button id="btnPrev" class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/[0.08] flex items-center justify-center transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
+        ❮
+      </button>
+      <button id="btnNext" class="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold flex items-center justify-center shadow-[0_0_12px_rgba(16,185,129,0.3)] transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
+        ❯
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Canvas Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto my-4 flex items-center justify-center">
+
+    <!-- ================= SLIDE 1 ================= -->
+    <section id="slide-1" class="slide active flex-col justify-center space-y-6 w-full py-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold w-max shadow-inner">
+        <span>Vision & Problem Statement</span>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          Closing the Gap Between <br />
+          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 bg-clip-text text-transparent">Frictionless UPI Payments</span> & Student Financial Awareness
+        </h2>
+        <p class="text-sm text-slate-300 max-w-2xl leading-relaxed">
+          UPI eliminated friction from campus spending. Students easily spend small daily allowances (₹50 canteen meals, ₹120 snacks, ₹30 xerox) and exhaust their monthly allowances without warning. <strong>PayCampus</strong> solves this by moving budget intelligence directly inside the payment transaction moment.
+        </p>
+      </div>
+
+      <!-- Core Value Pillars -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+        <div class="glass-card rounded-2xl p-4 space-y-2 border-emerald-500/20 hover:border-emerald-500/40 transition">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs border border-emerald-500/20 font-mono">01</div>
+          <h3 class="text-sm font-bold text-white">Pre-Payment Guardrail</h3>
+          <p class="text-xs text-slate-400 leading-normal">
+            Calculates remaining category allowance <em>before</em> the payment unlocks, alerting students to over-budget risks.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2 border-teal-500/20 hover:border-teal-500/40 transition">
+          <div class="w-7 h-7 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center font-bold text-xs border border-teal-500/20 font-mono">02</div>
+          <h3 class="text-sm font-bold text-white">Universal Ingestion</h3>
+          <p class="text-xs text-slate-400 leading-normal">
+            Real webcam QR scanning, device barcode upload, bank SMS decoding, and statement CSV ingestion with deduplication.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2 border-amber-500/20 hover:border-amber-500/40 transition">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-300 flex items-center justify-center font-bold text-xs border border-amber-500/20 font-mono">03</div>
+          <h3 class="text-sm font-bold text-white">Accessible & Fast</h3>
+          <p class="text-xs text-slate-400 leading-normal">
+            WCAG 2.1 AA compliant, 0 runtime npm dependencies, 43 passing automated tests, and sub-10ms response times.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2 ================= -->
+    <section id="slide-2" class="slide flex-col justify-center space-y-5 w-full py-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-semibold w-max">
+        <span>System Architecture & Role Contracts</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          3-Role Decoupled Micro-Frontend Architecture
+        </h2>
+        <p class="text-xs text-slate-300">
+          Strict role boundaries with shared TypeScript schema contracts guaranteeing read-only budget invariance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Role 1 Card -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">ROLE 1</span>
+            <span class="text-[11px] text-slate-500 font-mono">FastAPI + React</span>
+          </div>
+          <h3 class="text-sm font-bold text-white">Budget Setup & Allocation</h3>
+          <ul class="text-[11px] text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Defines initial capital & active monthly cycles</li>
+            <li>Configures category caps (Food, Books, Travel)</li>
+            <li>Produces immutable <code class="font-mono text-emerald-400">BudgetPlan</code> contract</li>
+            <li>Protects limits against illegal downstream mutations</li>
+          </ul>
+        </div>
+
+        <!-- Role 2 Card -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5 border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">ROLE 2 (CORE)</span>
+            <span class="text-[11px] text-slate-500 font-mono">Node.js Native</span>
+          </div>
+          <h3 class="text-sm font-bold text-white">Payments & Ingestion Engine</h3>
+          <ul class="text-[11px] text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Real-world camera QR + Device barcode scanning</li>
+            <li>Mobile UPI deep-link intent (<code class="font-mono text-emerald-400">upi://pay</code>)</li>
+            <li>Pre-payment live impact preview + Amber warnings</li>
+            <li>Multi-format statement ingestion (CSV, JSON, SMS)</li>
+            <li>Emits strictly compliant 7-field <code class="font-mono text-emerald-400">TransactionLog</code></li>
+          </ul>
+        </div>
+
+        <!-- Role 3 Card -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-mono">ROLE 3</span>
+            <span class="text-[11px] text-slate-500 font-mono">Analytics UI</span>
+          </div>
+          <h3 class="text-sm font-bold text-white">Expense Analytics & Awareness</h3>
+          <ul class="text-[11px] text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Consumes normalized logs from Role 2</li>
+            <li>Visual spending breakdown charts (Recharts)</li>
+            <li>Daily safe-spend pacing & burn rate trackers</li>
+            <li>Real-time alert indicators & financial coaching</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contract Callout Banner -->
+      <div class="glass-pill rounded-xl p-3 flex items-center justify-between text-xs">
+        <span class="text-slate-400">Shared Data Contract:</span>
+        <code class="text-emerald-300 font-mono text-[11px]">TransactionLog { tx_id, budget_id, amount, timestamp, source, merchant_or_note, category_id }</code>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3 ================= -->
+    <section id="slide-3" class="slide flex-col justify-center space-y-5 w-full py-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold w-max">
+        <span>Role 2 Interactive Experience</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Next-Gen UPI Payment Flow & Live Guardrail
+        </h2>
+        <p class="text-xs text-slate-300">
+          A tactile, distraction-free checkout experience optimized for student usability and instant awareness.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Step Breakdown -->
+        <div class="space-y-2.5">
+          <div class="glass-card rounded-xl p-3 flex items-start gap-3 border-l-2 border-l-emerald-500">
+            <div class="font-mono text-emerald-400 font-bold text-xs">01</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Camera QR & Device Barcode Ingestion</h4>
+              <p class="text-[11px] text-slate-400">Live WebRTC camera scanner or direct file upload of barcode screenshots. Dedicated barcode payees are created and billed directly without falling back to defaults.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 flex items-start gap-3 border-l-2 border-l-teal-500">
+            <div class="font-mono text-teal-400 font-bold text-xs">02</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Mandatory Pre-Payment Reason Selection</h4>
+              <p class="text-[11px] text-slate-400">Compact dropdown embedded right inside the Payment Amount block. Money cannot move without category attribution.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 flex items-start gap-3 border-l-2 border-l-amber-500">
+            <div class="font-mono text-amber-400 font-bold text-xs">03</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Live Budget Impact Preview</h4>
+              <p class="text-[11px] text-slate-400">Dynamic computation: displays remaining allowance (₹1,200 → ₹1,050). Instantly turns amber with non-blocking warnings if limit is breached.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl p-3 flex items-start gap-3 border-l-2 border-l-blue-500">
+            <div class="font-mono text-blue-400 font-bold text-xs">04</div>
+            <div>
+              <h4 class="text-xs font-bold text-white">Dual Payment Modality</h4>
+              <p class="text-[11px] text-slate-400">One-click <strong>Simulate Instant Payment</strong> for desktop sandbox testing, or <strong>Pay via UPI App</strong> with deep-link intent & 12-digit UTR confirmation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Mockup Widget -->
+        <div class="glass-card rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+            <span class="text-xs font-bold text-white">Live Checkout Simulation</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Active</span>
+          </div>
+
+          <!-- Mini Checkout Display -->
+          <div class="p-3 bg-[#06090F] rounded-xl border border-white/[0.08] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Payee</span>
+              <span class="text-xs font-bold text-white">Campus Canteen (Block B)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Amount</span>
+              <span class="text-base font-extrabold text-emerald-400 font-mono tabular-nums">₹150.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Reason</span>
+              <span class="text-[11px] text-slate-200 font-semibold">Food & Canteen</span>
+            </div>
+          </div>
+
+          <!-- Impact Banner -->
+          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 font-mono flex justify-between items-center">
+            <span>Food Remaining:</span>
+            <span class="font-bold">₹1,200 → ₹1,050</span>
+          </div>
+
+          <div class="text-[10px] text-center text-slate-500">
+            Persisted to SQLite/JSON with simulated 12-digit UTR receipt
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4 ================= -->
+    <section id="slide-4" class="slide flex-col justify-center space-y-5 w-full py-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold w-max">
+        <span>Ingestion & Audit Intelligence</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Multi-Channel Ingestion & Idempotent Audit
+        </h2>
+        <p class="text-xs text-slate-300">
+          Seamlessly captures external transactions while guaranteeing zero duplicate records.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span> CSV Bank Statements
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Parses bank export sheets with automatic BOM stripping, currency symbol cleaning, and date normalization (<code class="font-mono text-sky-300">DD/MM/YYYY</code>).
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span> JSON Statement Arrays
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Direct ingestion pipeline for modern FinTech exports and student payment webhooks with corrupted row tolerance.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span> Raw Bank SMS Receipts
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Regex heuristics parse real-world Indian bank debit SMS (HDFC, SBI, ICICI, Swiggy) into normalized structured records.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature Highlight: Deduplication & Logs Filter -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+        <div class="glass-card rounded-xl p-3.5 space-y-1.5">
+          <h4 class="text-xs font-bold text-white">Idempotency & Deduplication Engine</h4>
+          <p class="text-[11px] text-slate-400 leading-normal">
+            Every transaction is fingerprinted by exact reference ID / UTR, with timestamp and merchant fallback guards. Re-uploading statements skips duplicates with zero budget pollution.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-xl p-3.5 space-y-1.5">
+          <h4 class="text-xs font-bold text-white">Reverse-Chronological Audit Logs</h4>
+          <p class="text-[11px] text-slate-400 leading-normal">
+            Normalized transaction logs view with newest-first ordering and tactile filter pills: <strong>All</strong>, <strong>In-App UPI</strong> (emerald), and <strong>Imported UPI</strong> (cyan).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5 ================= -->
+    <section id="slide-5" class="slide flex-col justify-center space-y-5 w-full py-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold w-max">
+        <span>Quality, Accessibility & Roadmap</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Production Quality, WCAG 2.1 AA & Roadmap
+        </h2>
+        <p class="text-xs text-slate-300">
+          Engineered for performance, strict accessibility compliance, and future open-banking scale.
+        </p>
+      </div>
+
+      <!-- 4 Metric Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-2xl font-extrabold text-emerald-400 font-mono">43 / 43</div>
+          <div class="text-[11px] text-slate-400 font-medium mt-1">Passing Tests</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-2xl font-extrabold text-teal-400 font-mono">0 deps</div>
+          <div class="text-[11px] text-slate-400 font-medium mt-1">Node v24 Engine</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-2xl font-extrabold text-sky-400 font-mono">100%</div>
+          <div class="text-[11px] text-slate-400 font-medium mt-1">WCAG 2.1 AA</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-2xl font-extrabold text-purple-400 font-mono">&lt; 15ms</div>
+          <div class="text-[11px] text-slate-400 font-medium mt-1">Impact Latency</div>
+        </div>
+      </div>
+
+      <!-- Roadmap Horizons -->
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Future Expansion Horizons</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+            <span class="text-emerald-400 font-bold font-mono text-[10px]">PHASE 1</span>
+            <p class="font-semibold text-white">Account Aggregator (AA)</p>
+            <p class="text-[10px] text-slate-400 leading-normal">Direct read-only banking API sync via RBI-regulated Account Aggregators.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+            <span class="text-teal-400 font-bold font-mono text-[10px]">PHASE 2</span>
+            <p class="font-semibold text-white">Campus RFID / NFC Tap</p>
+            <p class="text-[10px] text-slate-400 leading-normal">Hardware student ID card tap-to-pay integration for hostel mess & laundry.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+            <span class="text-purple-400 font-bold font-mono text-[10px]">PHASE 3</span>
+            <p class="font-semibold text-white">Collaborative Dorm Budgets</p>
+            <p class="text-[10px] text-slate-400 leading-normal">Multi-user roommate split-billing with automated UPI payment reconciliation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation & Controls -->
+  <footer class="pt-4 border-t border-white/[0.08] max-w-5xl w-full mx-auto flex items-center justify-between text-xs text-slate-400">
+    <div class="flex items-center space-x-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-mono text-[11px] text-slate-300">PayCampus FinTech · All 5 Slides Active</span>
+    </div>
+
+    <!-- Quick Slide Indicators -->
+    <div class="flex items-center space-x-1.5" id="slideDots">
+      <button class="dot-btn w-6 h-1.5 rounded-full bg-emerald-400 transition" data-index="1"></button>
+      <button class="dot-btn w-2 h-1.5 rounded-full bg-white/20 transition hover:bg-white/40" data-index="2"></button>
+      <button class="dot-btn w-2 h-1.5 rounded-full bg-white/20 transition hover:bg-white/40" data-index="3"></button>
+      <button class="dot-btn w-2 h-1.5 rounded-full bg-white/20 transition hover:bg-white/40" data-index="4"></button>
+      <button class="dot-btn w-2 h-1.5 rounded-full bg-white/20 transition hover:bg-white/40" data-index="5"></button>
+    </div>
+
+    <div class="text-[11px] font-mono text-slate-500">
+      Use <kbd class="px-1.5 py-0.5 rounded bg-white/[0.08] text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/[0.08] text-slate-300">→</kbd> to navigate
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.remove('active');
+        if (idx === n - 1) s.classList.add('active');
+      });
+
+      document.querySelectorAll('.dot-btn').forEach((d, idx) => {
+        if (idx === n - 1) {
+          d.className = 'dot-btn w-6 h-1.5 rounded-full bg-emerald-400 transition';
+        } else {
+          d.className = 'dot-btn w-2 h-1.5 rounded-full bg-white/20 transition hover:bg-white/40';
+        }
+      });
+
+      currentSlide = n;
+      document.getElementById('slideCurrent').innerText = n;
+      document.getElementById('btnPrev').disabled = (n === 1);
+      document.getElementById('btnNext').disabled = (n === totalSlides);
+    }
+
+    document.getElementById('btnPrev').onclick = () => goToSlide(currentSlide - 1);
+    document.getElementById('btnNext').onclick = () => goToSlide(currentSlide + 1);
+
+    document.querySelectorAll('.dot-btn').forEach(btn => {
+      btn.onclick = () => {
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        goToSlide(idx);
+      };
+    });
+
+    // Keyboard Arrow Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    goToSlide(1);
+  </script>
+</body>
+</html>
