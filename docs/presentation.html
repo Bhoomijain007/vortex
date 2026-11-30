@@ -37,6 +37,39 @@
       background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15) 0%, transparent 60%),
                   radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
     }
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      body {
+        background-color: #06090F !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0 !important;
+      }
+      header, footer {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        max-width: none !important;
+        display: block !important;
+      }
+      .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 100vh;
+        padding: 2rem 3rem !important;
+        box-sizing: border-box;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#06090F] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300 p-3 sm:p-6 mesh-glow">
