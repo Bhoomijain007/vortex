@@ -1012,5 +1012,72 @@
     "payee_name": "Campus Canteen (Block B)",
     "payee_handle": "canteen@campusupi",
     "custom_note": ""
+  },
+  {
+    "tx_id": "tx_pay_1796035630602_ddrof",
+    "budget_id": "budget_test_hidden",
+    "amount": 85.5,
+    "timestamp": "2026-11-30T10:47:10.603Z",
+    "source": "in_app_payment",
+    "merchant_or_note": "Campus Canteen",
+    "category_id": "cat_food",
+    "reference_id": "356306026471",
+    "is_student_friendly": true,
+    "payment_reason": "Food & Canteen",
+    "payee_name": "Campus Canteen",
+    "payee_handle": "canteen@campusupi"
+  },
+  {
+    "tx_id": "tx_app_custom_1",
+    "budget_id": "budget_test",
+    "amount": 50,
+    "timestamp": "2026-11-30T10:47:10.603Z",
+    "source": "in_app_payment",
+    "merchant_or_note": "Campus Canteen",
+    "category_id": "cat_food"
+  },
+  {
+    "tx_id": "tx_imp_custom_1",
+    "budget_id": "budget_test",
+    "amount": 200,
+    "timestamp": "2026-11-30T10:47:10.603Z",
+    "source": "upi_import",
+    "merchant_or_note": "Delhi Metro",
+    "category_id": "cat_travel"
+  },
+  {
+    "tx_id": "tx_pay_1796035630634_qo8tg",
+    "budget_id": "budget_2026_11",
+    "amount": 85,
+    "timestamp": "2026-11-30T10:47:10.634Z",
+    "source": "in_app_payment",
+    "merchant_or_note": "Campus Canteen",
+    "category_id": "cat_food",
+    "reference_id": "356306347084",
+    "is_student_friendly": true,
+    "payment_reason": "Food & Canteen",
+    "payee_name": "Campus Canteen",
+    "payee_handle": "canteen@campusupi",
+    "custom_note": "Evening Samosa Chai"
+  },
+  {
+    "tx_id": "tx_import_csv_1796035630635_0",
+    "budget_id": "budget_2026_11",
+    "amount": 150,
+    "timestamp": "2026-11-28T00:00:00.000Z",
+    "source": "upi_import",
+    "merchant_or_note": "Campus Canteen",
+    "category_id": "cat_food",
+    "reference_id": "CSV_TEST_1796035630634_1"
+  },
+  {
+    "tx_id": "tx_import_csv_1796035630635_1",
+    "budget_id": "budget_2026_11",
+    "amount": 45,
+    "timestamp": "2026-11-28T00:00:00.000Z",
+    "source": "upi_import",
+    "merchant_or_note": "Chai Mess",
+    "category_id": "cat_food",
+    "reference_id": "CSV_TEST_1796035630634_2"
   }
 ]
