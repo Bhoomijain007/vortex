@@ -1,4 +1,4 @@
-# 🎓 PayCampus — Student UPI FinTech & Budget Planner
+# 🎓 UPI Budget Guard— Student UPI FinTech & Budget Planner
 
 > **A smart, student-friendly web platform that connects real-world UPI payments with your monthly college budget.**  
 > Think of it like Google Pay or PhonePe with a built-in financial advisor that warns you *before* you overspend on coffee or snacks!
