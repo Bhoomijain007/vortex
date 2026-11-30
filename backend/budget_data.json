@@ -1,30 +1,20 @@
 {
   "budget_plan": {
-    "budget_id": "bud_0336d9b5",
-    "total_budget": 50000.0,
+    "budget_id": "bud_6d0faba3",
+    "total_budget": 10000.0,
     "currency": "INR",
     "cycle_start": "2026-11-01",
     "cycle_end": "2026-11-30",
     "categories": [
       {
-        "category_id": "cat_food",
+        "category_id": "cat_51e548",
         "name": "Food",
-        "allocated_amount": 15000.0
+        "allocated_amount": 3000.0
       },
       {
-        "category_id": "cat_booking",
+        "category_id": "cat_2a741f",
         "name": "Booking",
-        "allocated_amount": 12000.0
-      },
-      {
-        "category_id": "cat_travel",
-        "name": "Travel",
-        "allocated_amount": 8000.0
-      },
-      {
-        "category_id": "cat_utilities",
-        "name": "Utilities",
-        "allocated_amount": 5000.0
+        "allocated_amount": 2000.0
       }
     ]
   },

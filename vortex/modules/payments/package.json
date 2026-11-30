@@ -1,0 +1,10 @@
+{
+  "name": "@fintech/payments-module",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Role 2: Payment Interface & UPI Transaction Ingestion Module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/__tests__/*.test.ts",
+    "start": "node --experimental-strip-types src/server/index.ts"
+  }
+}
