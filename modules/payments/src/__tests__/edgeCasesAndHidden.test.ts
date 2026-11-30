@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import * as os from 'os';
 import * as path from 'path';
+import * as fs from 'fs';
 import { UPIParser } from '../services/upiParser.ts';
 import { AutoCategorizer } from '../services/autoCategorizer.ts';
 import { PaymentProcessor } from '../services/paymentProcessor.ts';
@@ -252,7 +253,8 @@ Paid Rs 600 to Oxford Bookstore on 27/11/2026. UTR: 112233449988.
     });
 
     it('partitions in-app vs imported records cleanly without mutation', () => {
-      const store = new TransactionStore();
+      const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tx-test-partition-'));
+      const store = new TransactionStore(tempDir);
       const initialCount = store.getAll().length;
       const inAppLog: TransactionLog = {
         tx_id: 'tx_app_custom_1',
